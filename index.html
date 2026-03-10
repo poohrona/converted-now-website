@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Converted NOW | Turn Website Visitors Into Signed Cases</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5B2D8E;
+            --accent: #F7931E;
+            --accent-2: #E04580;
+            --highlight: #FDB913;
+            --bg-light: #FFFFFF;
+            --bg-alt: #F8F9FA;
+            --bg-footer: #1A1B1C;
+            --text-dark: #1A1B1C;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+            --gradient: linear-gradient(135deg, var(--primary), var(--accent-2), var(--accent));
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .nav-logo img {
+            height: 100px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-dark);
+        }
+
+        .btn {
+            background: var(--accent);
+            color: var(--text-light);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 20px rgba(247, 147, 30, 0.4);
+        }
+
+        .btn-large {
+            padding: 16px 40px;
+            font-size: 16px;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-full {
+            max-width: 100%;
+            padding: 100px 0;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        .bg-alt {
+            background: var(--bg-alt);
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 32px;
+        }
+
+        .microcopy {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        /* Hero */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 120px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            max-width: 900px;
+        }
+
+        .hero .subtitle {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problem List */
+        .problem-list {
+            list-style: none;
+            margin: 32px 0;
+        }
+
+        .problem-list li {
+            padding: 12px 0;
+            padding-left: 32px;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .problem-list li::before {
+            content: "×";
+            position: absolute;
+            left: 0;
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* Feature List */
+        .feature-list {
+            list-style: none;
+            margin: 32px 0;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            padding-left: 36px;
+            position: relative;
+            font-size: 16px;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 32px;
+            background: var(--bg-light);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* Comparison Cards */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        .comparison-card {
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .comparison-card.before {
+            background: var(--bg-alt);
+        }
+
+        .comparison-card.after {
+            background: rgba(247, 147, 30, 0.1);
+            border-color: var(--accent);
+        }
+
+        .comparison-card h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            color: var(--text-muted);
+        }
+
+        .comparison-card.after h3 {
+            color: var(--accent);
+        }
+
+        .comparison-stat {
+            margin: 16px 0;
+        }
+
+        .comparison-stat .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .comparison-card.after .number {
+            color: var(--accent);
+        }
+
+        /* Revenue Box */
+        .revenue-box {
+            background: linear-gradient(135deg, rgba(247, 147, 30, 0.1), rgba(91, 45, 142, 0.1));
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            margin: 48px 0;
+        }
+
+        .revenue-box .big-number {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* Steps */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        .step-card {
+            padding: 32px;
+            background: var(--bg-light);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #FFFFFF;
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Callout Box */
+        .callout-box {
+            background: rgba(247, 147, 30, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 24px 32px;
+            border-radius: 0 12px 12px 0;
+            margin: 32px 0;
+        }
+
+        .callout-box h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .callout-box ul {
+            list-style: none;
+        }
+
+        .callout-box li {
+            padding: 6px 0;
+            color: var(--text-dark);
+        }
+
+        /* Testimonial */
+        .testimonial {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial blockquote {
+            font-size: 24px;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .testimonial blockquote::before {
+            content: """;
+            font-size: 80px;
+            color: var(--accent);
+            position: absolute;
+            top: -20px;
+            left: -40px;
+            opacity: 0.5;
+        }
+
+        .testimonial cite {
+            color: var(--text-muted);
+            font-style: normal;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            padding: 120px 48px;
+            background: linear-gradient(180deg, var(--bg-light) 0%, rgba(247, 147, 30, 0.08) 100%);
+        }
+
+        .final-cta h2 {
+            margin-bottom: 16px;
+        }
+
+        .final-cta .subtitle {
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #FFFFFF;
+            padding: 64px 48px 32px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand img {
+            height: 80px;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin: 8px 0;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--text-dark);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 999;
+        }
+
+        .floating-cta .btn {
+            border-radius: 50px;
+            padding: 16px 28px;
+            box-shadow: 0 4px 24px rgba(247, 147, 30, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 24px rgba(247, 147, 30, 0.4); }
+            50% { box-shadow: 0 4px 32px rgba(247, 147, 30, 0.6); }
+        }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                padding: 16px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 24px;
+            }
+
+            .section-inner {
+                padding: 0 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+
+            .floating-cta {
+                bottom: 16px;
+                right: 16px;
+            }
+
+            .testimonial blockquote::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-logo">
+            <img src="https://assets.cdn.filesafe.space/xoeoB1KyUwIrHGHb4gYD/media/69b08f27bfc81fe7055a58e7.jpg" alt="Converted NOW">
+        </div>
+        <div class="nav-links">
+            <a href="#how-it-works">How It Works</a>
+            <a href="#results">Results</a>
+            <a href="#features">Features</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Turn Website Visitors Into Signed Personal Injury Cases — Instantly</h1>
+        <p class="subtitle">Stop losing high-intent prospects to forms, fake phone numbers, and slow follow-up. Converted NOW captures, verifies, qualifies, and routes injury prospects in real time — the moment they engage.</p>
+        <p class="microcopy">No forms. No friction. Verified mobile captured instantly.</p>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section-full bg-alt">
+        <div class="section-inner">
+            <span class="section-label">The Conversion Problem</span>
+            <h2>No One Talks About Why Most Law Firm Websites Leak Cases</h2>
+            <p class="subtitle">Legal marketing teams spend aggressively to drive inbound traffic. But most firms still lose cases before intake ever begins.</p>
+
+            <ul class="problem-list">
+                <li>90%+ of legal website traffic is mobile</li>
+                <li>Visitors don't want to fill out long forms</li>
+                <li>Live chats often collect fake or mistyped phone numbers</li>
+                <li>Follow-up delays kill intent</li>
+                <li>Lead aggregators resell the same prospect</li>
+            </ul>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">69%</span>
+                    <span class="stat-label">of opportunities become qualified leads</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3%</span>
+                    <span class="stat-label">convert into signed cases</span>
+                </div>
+            </div>
+
+            <p style="font-size: 20px; font-weight: 600; text-align: center;">That's not a traffic problem. That's a conversion problem.</p>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="features">
+        <span class="section-label">The Better Way</span>
+        <h2>Real-Time AI Engagement. Verified Mobile. Instant Routing.</h2>
+        <p class="subtitle">Converted NOW replaces forms and basic chat tools with a mobile-native, AI-powered consultation engine.</p>
+
+        <p style="margin-bottom: 16px;">The moment a prospect clicks "Free Consultation":</p>
+
+        <ul class="feature-list">
+            <li>They engage in real-time</li>
+            <li>Their mobile number is automatically verified</li>
+            <li>AI qualifies the case</li>
+            <li>Your team is notified instantly</li>
+            <li>The full conversation syncs into your CRM</li>
+        </ul>
+
+        <p style="font-size: 18px; margin-top: 32px; color: var(--text-muted);">No manual intake. No chasing bad numbers. No lag between interest and contact.</p>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="section-full bg-alt">
+        <div class="section-inner">
+            <span class="section-label">Proven Results</span>
+            <h2>Real Case Study Results</h2>
+            <p class="subtitle">When firms replaced traditional chats and forms:</p>
+
+            <div class="comparison-grid">
+                <div class="comparison-card before">
+                    <h3>Before — Traditional Chat & Forms</h3>
+                    <div class="comparison-stat">
+                        <span class="number">69.43%</span>
+                        <p style="color: var(--text-muted);">of opportunities → qualified leads</p>
+                    </div>
+                    <div class="comparison-stat">
+                        <span class="number">2.97%</span>
+                        <p style="color: var(--text-muted);">of qualified leads → signed cases</p>
+                    </div>
+                </div>
+                <div class="comparison-card after">
+                    <h3>After — With Converted NOW</h3>
+                    <div class="comparison-stat">
+                        <span class="number">87.87%</span>
+                        <p style="color: var(--text-muted);">of opportunities → qualified leads</p>
+                    </div>
+                    <div class="comparison-stat">
+                        <span class="number">6.53%</span>
+                        <p style="color: var(--text-muted);">of qualified leads → signed cases</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">18.44%</span>
+                    <span class="stat-label">increase in qualified leads</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2–3X</span>
+                    <span class="stat-label">more signed cases</span>
+                </div>
+            </div>
+
+            <p style="text-align: center; font-size: 18px;">Same traffic. Dramatically more revenue.</p>
+        </div>
+    </section>
+
+    <!-- Revenue Section -->
+    <section>
+        <h2>What That Means in Revenue</h2>
+        <p class="subtitle">400 monthly opportunities × $10,000 average fee per case</p>
+
+        <div class="comparison-grid">
+            <div class="comparison-card before">
+                <h3>Traditional Intake</h3>
+                <div class="comparison-stat">
+                    <span class="number">~12</span>
+                    <p style="color: var(--text-muted);">signed cases</p>
+                </div>
+                <div class="comparison-stat">
+                    <span class="number">$120,000</span>
+                    <p style="color: var(--text-muted);">monthly revenue</p>
+                </div>
+            </div>
+            <div class="comparison-card after">
+                <h3>Converted NOW</h3>
+                <div class="comparison-stat">
+                    <span class="number">~26</span>
+                    <p style="color: var(--text-muted);">signed cases</p>
+                </div>
+                <div class="comparison-stat">
+                    <span class="number">$260,000</span>
+                    <p style="color: var(--text-muted);">monthly revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="revenue-box">
+            <p class="big-number">+$140,000</p>
+            <p style="font-size: 20px; margin-top: 8px;">additional revenue per month</p>
+            <p style="color: var(--text-muted); margin-top: 16px;">Without increasing ad spend. Over a year? <strong style="color: var(--text-dark);">$1.6M+ incremental impact.</strong></p>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section-full bg-alt">
+        <div class="section-inner">
+            <span class="section-label">How It Works</span>
+            <h2>Five Steps to More Signed Cases</h2>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Visitor Clicks "Free Consultation"</h3>
+                    <p>Mobile-optimized, zero friction.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>AI Engages Instantly</h3>
+                    <p>Smart intake questions qualify injury type, timeline, liability, and urgency.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Verified Mobile Captured</h3>
+                    <p>No manual entry required. No fake numbers. No abandoned forms.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Instant Notification</h3>
+                    <p>Email + SMS alerts sent to whoever you choose — intake specialist, managing partner, or full call center.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h3>CRM + API Sync</h3>
+                    <p>Full transcript + data pushed into your CRM in real time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Traditional Fails -->
+    <section>
+        <h2>Why Traditional Chat Tools Fail</h2>
+
+        <ul class="problem-list">
+            <li>Ask users to manually enter phone numbers</li>
+            <li>Don't verify mobile authenticity</li>
+            <li>Create friction during intake</li>
+            <li>Send generic email alerts</li>
+            <li>Require staff to manually review conversations</li>
+        </ul>
+
+        <p style="font-size: 18px; margin: 32px 0;">The result? <strong>Abandonment. Delay. Lost cases.</strong></p>
+
+        <p style="font-size: 18px;">Converted NOW eliminates friction and captures a <strong style="color: var(--accent);">guaranteed accurate mobile number</strong> from every engaged prospect.</p>
+
+        <div class="callout-box">
+            <h4>Call centers love it because:</h4>
+            <ul>
+                <li>Every lead includes a real cell number</li>
+                <li>Qualification happens before they call</li>
+                <li>Immediate outreach = higher sign rate</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Mobile First -->
+    <section class="section-full bg-alt">
+        <div class="section-inner">
+            <span class="section-label">Mobile First</span>
+            <h2>Built for How People Actually Engage</h2>
+
+            <p class="subtitle">Over 90% of personal injury engagement now happens on mobile.</p>
+
+            <ul class="feature-list">
+                <li>Thumb-optimized</li>
+                <li>SMS-native</li>
+                <li>Designed for instant response</li>
+                <li>Built for high-intent urgency</li>
+            </ul>
+
+            <p style="font-size: 20px; margin-top: 32px; font-style: italic;">It feels like texting — because that's what converts.</p>
+        </div>
+    </section>
+
+    <!-- Notifications -->
+    <section>
+        <h2>Intelligent Notification & Routing</h2>
+        <p class="subtitle">The second a prospect engages:</p>
+
+        <ul class="feature-list">
+            <li>SMS alert sent</li>
+            <li>Email summary delivered</li>
+            <li>Case qualification score included</li>
+            <li>Full transcript available</li>
+            <li>CRM updated instantly</li>
+        </ul>
+
+        <div class="callout-box" style="margin-top: 40px;">
+            <h4>Route notifications to:</h4>
+            <ul>
+                <li>One intake specialist</li>
+                <li>A managing partner</li>
+                <li>A rotating call center</li>
+                <li>Or a custom escalation path</li>
+            </ul>
+        </div>
+
+        <p style="font-size: 18px; margin-top: 32px; text-align: center;"><strong>Zero delay between engagement and follow-up.</strong></p>
+    </section>
+
+    <!-- Patent -->
+    <section class="section-full bg-alt">
+        <div class="section-inner" style="text-align: center;">
+            <h3>Patent-Protected Infrastructure</h3>
+            <p style="max-width: 700px; margin: 0 auto; color: var(--text-muted);">Our issued and pending patents protect real-time conversational qualification, intelligent engagement control systems, CRM synchronization, and automated routing logic.</p>
+            <p style="font-size: 18px; margin-top: 24px;">This isn't a chatbot widget. <strong>It's a conversion engine.</strong></p>
+        </div>
+    </section>
+
+    <!-- Implementation -->
+    <section>
+        <h2>Fast Implementation</h2>
+
+        <ul class="feature-list">
+            <li>Lightweight install</li>
+            <li>Seamless CRM integration</li>
+            <li>Custom intake scripting</li>
+            <li>Branded for your firm</li>
+            <li>Live in days</li>
+        </ul>
+
+        <p style="font-size: 18px; margin-top: 32px; color: var(--text-muted);">No heavy dev lift. No workflow disruption.</p>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="section-full bg-alt">
+        <div class="section-inner">
+            <div class="testimonial">
+                <blockquote>"Converted NOW has completely transformed how we engage with potential clients. Leads come in verified, qualified, and ready to talk — and we're signing more cases than ever."</blockquote>
+                <cite>— Managing Partner, Marc Anidjar</cite>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="contact" class="final-cta">
+        <h2>Stop Losing Cases to Friction.</h2>
+        <p class="subtitle">Convert more of the traffic you already pay for.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="https://assets.cdn.filesafe.space/xoeoB1KyUwIrHGHb4gYD/media/69b08f27bfc81fe7055a58e7.jpg" alt="Converted NOW">
+                <p>Real-time AI engagement. Verified mobile. Instant routing.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#results">Results</a></li>
+                    <li><a href="#features">Features</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Converted NOW. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+</body>
+</html>
